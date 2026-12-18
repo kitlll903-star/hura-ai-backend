@@ -1,0 +1,45 @@
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(
+    title="HURA AI",
+    description="HURA CLIENT AI Backend",
+    version="0.1.0"
+)
+
+
+class ChatRequest(BaseModel):
+    message: str
+
+
+@app.get("/")
+def home():
+    return {
+        "name": "HURA AI",
+        "status": "online",
+        "version": "0.1.0"
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy"
+    }
+
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    message = request.message.strip()
+
+    if not message:
+        return {
+            "error": "Message cannot be empty"
+        }
+
+    return {
+        "success": True,
+        "reply": "HURA AI is running! Cloud AI is not connected yet.",
+        "received_message": message
+    }
